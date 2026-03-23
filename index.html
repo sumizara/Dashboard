@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; background: #f9f9f9; }
+        canvas { max-width: 600px; background: white; padding: 1rem; border-radius: 12px; }
+    </style>
+</head>
+<body>
+    <h2>Monthly Sales Dashboard</h2>
+    <canvas id="salesChart"></canvas>
+
+    <script>
+        fetch('/api/sales')
+            .then(response => response.json())
+            .then(data => {
+                const ctx = document.getElementById('salesChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: data.months,
+                        datasets: [{
+                            label: 'Sales (USD)',
+                            data: data.sales,
+                            backgroundColor: 'rgba(217, 122, 156, 0.5)',
+                            borderColor: '#d97a9c',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: { scales: { y: { beginAtZero: true } } }
+                });
+            });
+    </script>
+</body>
+</html>
